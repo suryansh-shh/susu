@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { ProductCard } from "@/components/home/ProductCard";
 import { PillButton } from "@/components/ui/PillButton";
 import { Reveal } from "@/components/ui/Reveal";
@@ -50,24 +49,6 @@ export function MenWomenShowcase({
                 <p className="text-[12.5px] sm:text-[13.5px] max-w-md mt-2.5 opacity-90">
                   Tailored trousers, structured jackets, heavyweight hoodies &amp; everyday lowers.
                 </p>
-                <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
-                  {[
-                    { label: "T-Shirts", href: "/collections/men?category=t-shirts" },
-                    { label: "Trousers", href: "/collections/men?category=trousers" },
-                    { label: "Jackets", href: "/collections/men?category=jackets" },
-                    { label: "Hoodies", href: "/collections/men?category=hoodies" },
-                    { label: "Lowers", href: "/collections/men?category=lowers" },
-                    { label: "Shirts", href: "/collections/men?category=shirts" },
-                  ].map((pill) => (
-                    <Link
-                      key={pill.label}
-                      href={pill.href}
-                      className="px-3.5 py-1 rounded-full border border-white/40 bg-black/20 backdrop-blur-[2px] text-[10px] uppercase tracking-[0.14em] text-white hover:bg-white hover:text-[#333738] transition-colors"
-                    >
-                      {pill.label}
-                    </Link>
-                  ))}
-                </div>
               </div>
             </div>
           </div>
@@ -121,28 +102,6 @@ export function MenWomenShowcase({
                 <p className="text-[12.5px] sm:text-[13.5px] max-w-lg mt-2.5 opacity-90">
                   Kurti suits, co-ord sets, crop &amp; upper tops, selvedge jeans, silk nighties &amp; intimates.
                 </p>
-                <div className="mt-5 flex flex-wrap items-center justify-center gap-2 max-w-2xl">
-                  {[
-                    { label: "Crop Tops", href: "/collections/women?category=crop-tops" },
-                    { label: "Kurti Suits", href: "/collections/women?category=kurti-suits" },
-                    { label: "Upper Tops", href: "/collections/women?category=upper-tops" },
-                    { label: "T-Shirts", href: "/collections/women?category=t-shirts" },
-                    { label: "Shirts", href: "/collections/women?category=shirts" },
-                    { label: "Jeans", href: "/collections/women?category=jeans" },
-                    { label: "Co-ord Sets", href: "/collections/women?category=coord-sets" },
-                    { label: "Nighties", href: "/collections/women?category=nighties" },
-                    { label: "Bras", href: "/collections/women?category=bras" },
-                    { label: "Panties", href: "/collections/women?category=panties" },
-                  ].map((pill) => (
-                    <Link
-                      key={pill.label}
-                      href={pill.href}
-                      className="px-3.5 py-1 rounded-full border border-white/40 bg-black/20 backdrop-blur-[2px] text-[10px] uppercase tracking-[0.14em] text-white hover:bg-white hover:text-[#333738] transition-colors"
-                    >
-                      {pill.label}
-                    </Link>
-                  ))}
-                </div>
               </div>
             </div>
           </div>
