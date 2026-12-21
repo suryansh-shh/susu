@@ -1,69 +1,94 @@
-import Image from "next/image";
+import {
+  getAllProducts,
+  queryProducts,
+} from "@/lib/catalog";
+import { HeroCarousel } from "@/components/home/HeroCarousel";
+import { ProductGridSection } from "@/components/home/ProductGridSection";
+import { MenWomenShowcase } from "@/components/home/MenWomenShowcase";
+import {
+  CategoryGrid,
+  FullBleedEditorial,
+  LookbookMosaic,
+  ProductSpotlight,
+  SplitBannerGridOne,
+  SplitBannerGridTwo,
+  StoreExperienceBanner,
+  WildwoodFeature,
+} from "@/components/home/HomeEditorialSections";
+import { ShopTheLook } from "@/components/home/ShopTheLook";
 
-export default function Home() {
+export default function HomePage() {
+  const allProducts = getAllProducts();
+  const mensProducts = queryProducts({ collection: "men" });
+  const womensProducts = queryProducts({ collection: "women" });
+  const newArrivals = queryProducts({ collection: "new-arrivals" });
+  const bestSellerApparel = queryProducts({ collection: "best-sellers" });
+  const amberSpotlight =
+    allProducts.find((p) => p.slug === "meets-comfort-ribbed-turtleneck-amber") ??
+    allProducts[0];
+  const navySpotlight =
+    allProducts.find((p) => p.slug === "camping-hoodie-cross-stitch-quilt-navy") ??
+    allProducts[0];
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    <>
+      {/* 1. Full-bleed Video Hero Carousel */}
+      <HeroCarousel />
+
+      {/* 2. Men's Wear & Women's Wear Product Cards with Show More */}
+      <MenWomenShowcase
+        mensProducts={mensProducts}
+        womensProducts={womensProducts}
+      />
+
+      {/* 3. New Arrivals — Mini-Hero + Expandable Grid */}
+      <ProductGridSection
+        eyebrow="Just Landed"
+        title="New Arrivals"
+        subtitle="Seasonal releases across handcrafted kurti suits, tailored outerwear, and organic cotton staples."
+        bannerImage="/images/hero-amber-knit.jpg"
+        bannerPosition="center 26%"
+        products={newArrivals}
+        showSwatches={true}
+      />
+
+      {/* 4. Full-bleed Knitwear Editorial Banner */}
+      <FullBleedEditorial spotlightProduct={amberSpotlight} />
+
+      {/* 5. 2-Column Split Grid: Kurti Suits & Premium Flannel */}
+      <SplitBannerGridOne />
+
+      {/* 6. Shop By Category: T-Shirts, Jackets, Hoodies */}
+      <CategoryGrid />
+
+      {/* 7. 2-Column Split Grid: The Original (Men) & Crafted Quality (Women) */}
+      <SplitBannerGridTwo />
+
+      {/* 8. Store Experience Full-width Strip */}
+      <StoreExperienceBanner />
+
+      {/* 9. Interactive Shop The Look Hotspots */}
+      <ShopTheLook products={allProducts} />
+
+      {/* 11. Wildwood Essentials Feature Story */}
+      <WildwoodFeature />
+
+      {/* 12. Best Sellers — Mini-Hero + Expandable Grid */}
+      <ProductGridSection
+        eyebrow="Iconic Staples"
+        title="Best Sellers"
+        subtitle="Signature silhouettes chosen season after season for unmatched weight, drape, and craftsmanship."
+        bannerImage="/images/look-men-olive.jpg"
+        bannerPosition="center 20%"
+        products={bestSellerApparel}
+        showSwatches={true}
+      />
+
+      {/* 13. 6-Tile Editorial Lookbook Mosaic */}
+      <LookbookMosaic />
+
+      {/* 14. Featured Product Spotlight */}
+      <ProductSpotlight product={navySpotlight} />
+    </>
   );
 }
