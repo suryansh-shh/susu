@@ -9,6 +9,7 @@ import {
 } from "@/data/collections";
 import { getCollectionBySlug, queryProducts } from "@/lib/catalog";
 import { CollectionClient } from "@/components/collection/CollectionClient";
+import { BackButton } from "@/components/ui/BackButton";
 
 export function generateStaticParams() {
   return COLLECTIONS.map((c) => ({ slug: c.slug }));
@@ -49,6 +50,9 @@ async function CollectionContent({
           className="object-cover object-[center_24%]"
         />
         <div className="absolute inset-0 bg-black/45" />
+        <div className="absolute top-6 left-5 sm:left-8 lg:left-12 z-20">
+          <BackButton variant="light" />
+        </div>
         <div className="relative z-10 h-full max-w-[1440px] mx-auto px-6 flex flex-col items-center justify-center text-center text-white">
           <p className="text-[10.5px] uppercase tracking-[0.26em] opacity-90">
             {collection.eyebrow}

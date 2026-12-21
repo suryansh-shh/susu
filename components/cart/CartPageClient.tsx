@@ -6,6 +6,7 @@ import { Minus, Plus, Trash2 } from "lucide-react";
 import { useStore } from "@/components/providers/StoreProvider";
 import { calculateShippingInr, calculateTaxInr } from "@/lib/utils";
 import { PillLink } from "@/components/ui/PillButton";
+import { BackButton } from "@/components/ui/BackButton";
 
 export function CartPageClient() {
   const { cart, updateCartQuantity, removeFromCart, formatPrice, cartLoading } =
@@ -36,6 +37,9 @@ export function CartPageClient() {
 
   return (
     <section className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-12 md:py-16">
+      <div className="mb-6">
+        <BackButton />
+      </div>
       <h1 className="font-display text-4xl sm:text-5xl text-[#333738] uppercase mb-10">
         Your Bag
       </h1>

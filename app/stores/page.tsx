@@ -2,6 +2,7 @@ import Image from "next/image";
 import { Clock, MapPin, Phone } from "lucide-react";
 import { STORES } from "@/data/homepage";
 import { PillLink } from "@/components/ui/PillButton";
+import { BackButton } from "@/components/ui/BackButton";
 
 export const metadata = {
   title: "Experience Our Stores — SUSU",
@@ -19,6 +20,9 @@ export default function StoresPage() {
           className="object-cover object-center"
         />
         <div className="absolute inset-0 bg-black/48" />
+        <div className="absolute top-6 left-5 sm:left-8 lg:left-12 z-20">
+          <BackButton variant="light" />
+        </div>
         <div className="relative z-10 h-full flex flex-col items-center justify-center text-center text-white px-6">
           <p className="text-[10.5px] uppercase tracking-[0.26em] opacity-90">
             Visit Us

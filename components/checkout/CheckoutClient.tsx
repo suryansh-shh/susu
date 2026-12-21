@@ -7,6 +7,7 @@ import { CheckCircle2, Lock } from "lucide-react";
 import { useStore } from "@/components/providers/StoreProvider";
 import { calculateShippingInr, calculateTaxInr } from "@/lib/utils";
 import { PillLink } from "@/components/ui/PillButton";
+import { BackButton } from "@/components/ui/BackButton";
 import type { OrderRecord } from "@/types/store";
 
 export function CheckoutClient() {
@@ -123,6 +124,9 @@ export function CheckoutClient() {
 
   return (
     <section className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-12 md:py-16">
+      <div className="mb-6">
+        <BackButton fallbackHref="/cart" />
+      </div>
       <div className="flex items-center justify-between border-b border-[#e4e2dd] pb-5 mb-10">
         <h1 className="font-display text-4xl sm:text-5xl text-[#333738] uppercase">
           Checkout

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Package } from "lucide-react";
 import { useStore } from "@/components/providers/StoreProvider";
 import { PillLink } from "@/components/ui/PillButton";
+import { BackButton } from "@/components/ui/BackButton";
 import type { OrderRecord } from "@/types/store";
 
 export function AccountClient() {
@@ -20,6 +21,9 @@ export function AccountClient() {
 
   return (
     <section className="max-w-[1160px] mx-auto px-5 sm:px-8 lg:px-12 py-12 md:py-16">
+      <div className="mb-6">
+        <BackButton />
+      </div>
       <div className="border-b border-[#e4e2dd] pb-6 mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
           <p className="text-[10.5px] uppercase tracking-[0.22em] text-[#908c85]">

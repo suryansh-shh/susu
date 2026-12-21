@@ -8,6 +8,7 @@ import { ChevronDown, Globe, Ruler, Share2, Star } from "lucide-react";
 import { useStore } from "@/components/providers/StoreProvider";
 import { ProductCard } from "@/components/home/ProductCard";
 import { SizeChartModal } from "@/components/product/SizeChartModal";
+import { BackButton } from "@/components/ui/BackButton";
 import { cn } from "@/lib/utils";
 import type { Product } from "@/types/store";
 
@@ -49,19 +50,22 @@ export function ProductDetailClient({ product, related }: ProductDetailClientPro
 
   return (
     <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-10 md:py-16">
-      {/* Breadcrumb */}
-      <nav className="text-[11px] uppercase tracking-[0.14em] text-[#908c85] mb-8 flex items-center gap-2">
-        <Link href="/" className="hover:text-[#333738]">Home</Link>
-        <span>/</span>
-        <Link
-          href={`/collections/${product.gender === "women" ? "women" : "men"}`}
-          className="hover:text-[#333738]"
-        >
-          {product.gender === "women" ? "Women" : "Men"}
-        </Link>
-        <span>/</span>
-        <span className="text-[#333738] truncate">{product.name}</span>
-      </nav>
+      {/* Back + Breadcrumb */}
+      <div className="mb-8 flex flex-wrap items-center gap-4">
+        <BackButton />
+        <nav className="text-[11px] uppercase tracking-[0.14em] text-[#908c85] flex items-center gap-2">
+          <Link href="/" className="hover:text-[#333738]">Home</Link>
+          <span>/</span>
+          <Link
+            href={`/collections/${product.gender === "women" ? "women" : "men"}`}
+            className="hover:text-[#333738]"
+          >
+            {product.gender === "women" ? "Women" : "Men"}
+          </Link>
+          <span>/</span>
+          <span className="text-[#333738] truncate">{product.name}</span>
+        </nav>
+      </div>
 
       {/* Main Split */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
