@@ -30,19 +30,20 @@ export function ProductGridSection({
   const visibleProducts = expanded ? products : products.slice(0, 4);
 
   return (
-    <section className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-10 md:py-14">
+    <section className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-8 sm:py-10 md:py-14">
       <Reveal>
         {bannerImage ? (
-          <div className="relative h-[240px] sm:h-[300px] md:h-[340px] overflow-hidden bg-[#2b2622] mb-9 md:mb-11">
+          <div className="relative h-[220px] sm:h-[290px] md:h-[340px] rounded-2xl overflow-hidden bg-[#2b2622] mb-7 sm:mb-9 md:mb-11">
             <Image
               src={bannerImage}
               alt={title}
               fill
+              sizes="(max-width: 768px) 100vw, 1440px"
               className="object-cover"
               style={{ objectPosition: bannerPosition }}
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/36 to-black/22" />
-            <div className="relative z-10 h-full flex flex-col items-center justify-center text-center text-white px-6">
+            <div className="absolute inset-0 bg-gradient-to-t from-black/72 via-black/36 to-black/22" />
+            <div className="relative z-10 h-full flex flex-col items-center justify-center text-center text-white px-5">
               {eyebrow && (
                 <p className="text-[10px] sm:text-[10.5px] uppercase tracking-[0.26em] opacity-90">
                   {eyebrow}
@@ -52,26 +53,26 @@ export function ProductGridSection({
                 {title}
               </h2>
               {subtitle && (
-                <p className="text-[12.5px] sm:text-[13.5px] max-w-md mt-2.5 opacity-90">
+                <p className="text-[12px] sm:text-[13.5px] max-w-md mt-2 opacity-90">
                   {subtitle}
                 </p>
               )}
             </div>
           </div>
         ) : (
-          <div className="text-center mb-10 md:mb-12">
+          <div className="text-center mb-8 sm:mb-10 md:mb-12">
             {eyebrow && (
               <p className="text-[10px] uppercase tracking-[0.22em] text-[#908c85] mb-2">
                 {eyebrow}
               </p>
             )}
-            <h2 className="font-display text-[34px] sm:text-[42px] md:text-[46px] text-[#333738] uppercase tracking-[0.03em] leading-none">
+            <h2 className="font-display text-[32px] sm:text-[42px] md:text-[46px] text-[#333738] uppercase tracking-[0.03em] leading-none">
               {title}
             </h2>
           </div>
         )}
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 md:gap-7">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5 md:gap-7">
           {visibleProducts.map((product) => (
             <ProductCard
               key={product.id}
@@ -82,11 +83,12 @@ export function ProductGridSection({
         </div>
 
         {products.length > 4 && (
-          <div className="mt-10 flex justify-center">
+          <div className="mt-8 sm:mt-10 flex justify-center">
             <PillButton
               type="button"
               variant="dark"
               size="md"
+              className="min-h-[44px]"
               onClick={() => setExpanded((prev) => !prev)}
             >
               {expanded ? "Show Less" : "Show More"}

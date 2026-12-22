@@ -1,5 +1,6 @@
 import { promises as fs } from "fs";
 import path from "path";
+import { PRODUCTS } from "@/data/products";
 import type { CartItem, CartState, NewsletterRecord, OrderRecord } from "@/types/store";
 
 const DATA_DIR = path.join(process.cwd(), ".data");
@@ -60,7 +61,8 @@ export function buildCartState(items: CartItem[]): CartState {
 export async function getCartBySession(sessionId: string): Promise<CartState> {
   const allCarts = await readJson<CartStore>(CARTS_FILE, memoryStore.carts);
   memoryStore.carts = allCarts;
-  const items = allCarts[sessionId] ?? [];
+  const validIds = new Set(PRODUCTS.map((p) => p.id));
+  const items = (allCarts[sessionId] ?? []).filter((item) => validIds.has(item.productId));
   return buildCartState(items);
 }
 

@@ -15,7 +15,7 @@ export function AnnouncementBar() {
   }, []);
 
   return (
-    <div className="sticky top-0 z-50 h-8 w-full bg-[#8b6d55] text-white flex items-center justify-center px-10">
+    <div className="sticky top-0 z-50 h-8 w-full bg-[#8b6d55] text-white flex items-center justify-center px-3 sm:px-10">
       <button
         type="button"
         aria-label="Previous announcement"
@@ -27,7 +27,7 @@ export function AnnouncementBar() {
         <ChevronLeft className="w-3.5 h-3.5 stroke-[1.5]" />
       </button>
 
-      <p className="text-[10px] tracking-[0.14em] uppercase font-medium text-center truncate">
+      <p className="text-[9px] sm:text-[10px] tracking-[0.07em] sm:tracking-[0.14em] uppercase font-medium text-center truncate">
         {ANNOUNCEMENTS[index]}
       </p>
 

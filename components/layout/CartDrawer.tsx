@@ -89,7 +89,7 @@ export function CartDrawer() {
                   <Link
                     href={`/products/${item.slug}`}
                     onClick={closeCart}
-                    className="relative w-20 h-24 bg-[#e8e8e6] shrink-0 overflow-hidden"
+                    className="relative w-20 h-24 bg-[#e8e8e6] rounded-lg shrink-0 overflow-hidden"
                   >
                     <Image
                       src={item.image}

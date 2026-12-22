@@ -6,16 +6,16 @@ export const COLLECTIONS: CollectionMeta[] = [
     title: "All Collections",
     eyebrow: "SEASON 2026",
     description:
-      "Explore every piece across our Men's & Women's wardrobes — tailored trousers, structured jackets, kurti suits, co-ord sets, and everyday essentials.",
-    heroImage: "/images/hero-yarn.jpg",
+      "Explore every piece across our Men's & Women's wardrobes — oversized streetwear tees, casual shirts, tailored trousers, western dresses, kurti suits, and everyday essentials.",
+    heroImage: "/images/men-oversized-streetwear.jpg",
   },
   {
     slug: "men",
     title: "Men's Collection",
     eyebrow: "SHOP MEN",
     description:
-      "Structured jackets, tailored trousers, heavyweight hoodies, fleece lowers, organic cotton t-shirts, and brushed heritage shirts.",
-    heroImage: "/images/menu-men-editorial.jpg",
+      "Oversized streetwear tees, casual shirts, utility bombers, tailored trousers, heavyweight hoodies, and relaxed lowers.",
+    heroImage: "/images/men-oversized-streetwear.jpg",
     gender: "men",
   },
   {
@@ -23,8 +23,8 @@ export const COLLECTIONS: CollectionMeta[] = [
     title: "Women's Collection",
     eyebrow: "SHOP WOMEN",
     description:
-      "Handcrafted kurti suits, co-ord sets, sculpted crop & upper tops, crisp shirts, selvedge jeans, silk nighties, and seamless intimates.",
-    heroImage: "/images/menu-women-editorial.jpg",
+      "Modern western dresses, breezy linen shirts, crop tops, kurti suits, co-ord sets, selvedge jeans, silk nighties, and seamless intimates.",
+    heroImage: "/images/women-western-dress.jpg",
     gender: "women",
   },
   {
@@ -32,15 +32,15 @@ export const COLLECTIONS: CollectionMeta[] = [
     title: "New Arrivals",
     eyebrow: "JUST LANDED",
     description:
-      "Our latest seasonal drop across Men's & Women's tailoring, ethnic kurti suits, co-ord sets, and effortless knitwear.",
-    heroImage: "/images/hero-amber-knit.jpg",
+      "Our latest seasonal drop across streetwear, casual shirts, western silhouettes, and everyday essentials.",
+    heroImage: "/images/women-western-dress.jpg",
   },
   {
     slug: "best-sellers",
     title: "Best Sellers",
     eyebrow: "ICONIC STAPLES",
     description:
-      "Most-loved silhouettes chosen season after season for unmatched weight, drape, and craftsmanship.",
+      "Most-loved silhouettes chosen season after season for unmatched weight, drape, and modern styling.",
     heroImage: "/images/look-men-olive.jpg",
   },
   {
@@ -48,8 +48,8 @@ export const COLLECTIONS: CollectionMeta[] = [
     title: "T-Shirts",
     eyebrow: "ESSENTIAL JERSEY",
     description:
-      "Heavyweight Supima & ring-spun organic cotton tees for Men and Women.",
-    heroImage: "/images/tee-slate.jpg",
+      "Oversized boxy streetwear tees and heavyweight Supima organic cotton tees for Men and Women.",
+    heroImage: "/images/men-oversized-streetwear.jpg",
     filterKey: "t-shirts",
   },
   {
@@ -64,10 +64,10 @@ export const COLLECTIONS: CollectionMeta[] = [
   {
     slug: "jackets",
     title: "Jackets",
-    eyebrow: "OUTERWEAR",
+    eyebrow: "STREETWEAR OUTERWEAR",
     description:
-      "Architectural chore coats, wool overshirts, and shearling-collared denim jackets.",
-    heroImage: "/images/look-men-olive.jpg",
+      "Utility bomber jackets and structured canvas overshirts crafted for modern layering.",
+    heroImage: "/images/men-bomber-jacket.jpg",
     filterKey: "jackets",
   },
   {
@@ -84,16 +84,16 @@ export const COLLECTIONS: CollectionMeta[] = [
     title: "Lowers & Lounge",
     eyebrow: "OFF-DUTY",
     description:
-      "Structured fleece lowers and relaxed lounge bottoms engineered without bagging.",
+      "Structured cotton lowers and relaxed lounge bottoms engineered without bagging.",
     heroImage: "/images/ext-jacket-utility.jpg",
     filterKey: "lowers",
   },
   {
     slug: "flannel",
-    title: "Flannel & Shirts",
-    eyebrow: "WILDWOOD ESSENTIALS",
+    title: "Flannel & Overshirts",
+    eyebrow: "CASUAL SHIRTING",
     description:
-      "Double-brushed cotton flannels, crisp poplin shirts, and fluid silk button-downs.",
+      "Double-brushed cotton checks and casual overshirts for everyday styling.",
     heroImage: "/images/banner-wildwood.jpg",
     filterKey: "flannel",
   },
@@ -102,8 +102,8 @@ export const COLLECTIONS: CollectionMeta[] = [
     title: "Shirts",
     eyebrow: "TAILORED SHIRTING",
     description:
-      "Crisp Giza cotton dress shirts and sheer silk atelier button-downs.",
-    heroImage: "/images/ext-shirt.jpg",
+      "Crisp Giza cotton casual shirts and European flax linen button-downs.",
+    heroImage: "/images/women-shirt-sage.jpg",
     filterKey: "shirts",
   },
   {
@@ -111,7 +111,7 @@ export const COLLECTIONS: CollectionMeta[] = [
     title: "Kurti Suits",
     eyebrow: "HERITAGE CRAFT",
     description:
-      "Hand-embroidered chikankari cotton suits and festive zari silk ensembles.",
+      "Hand-embroidered chikankari cotton suits crafted for breathable elegance.",
     heroImage: "/images/ext-kurti.jpg",
     filterKey: "kurti-suits",
   },
@@ -129,17 +129,17 @@ export const COLLECTIONS: CollectionMeta[] = [
     title: "Crop Tops",
     eyebrow: "SCULPTED KNITS",
     description:
-      "Ribbed merino crop tops crafted to pair cleanly with high-rise denim and trousers.",
+      "Ribbed cotton crop tops crafted to pair cleanly with high-rise denim and trousers.",
     heroImage: "/images/editorial-knit-crop.jpg",
     filterKey: "crop-tops",
   },
   {
     slug: "upper-tops",
-    title: "Upper Tops",
-    eyebrow: "WOMEN'S KNITWEAR",
+    title: "Western Dresses & Tops",
+    eyebrow: "MODERN WESTERN",
     description:
-      "Fisherman turtlenecks, sheer blouses, and elevated everyday upper layers.",
-    heroImage: "/images/hero-amber-knit.jpg",
+      "Draped midi western dresses, breezy shirts, and elevated everyday upper layers.",
+    heroImage: "/images/women-western-dress.jpg",
     filterKey: "upper-tops",
   },
   {
@@ -157,7 +157,7 @@ export const COLLECTIONS: CollectionMeta[] = [
     eyebrow: "SILK SLEEPWEAR",
     description:
       "Bias-cut 19-momme mulberry charmeuse silk nighties for cool restful nights.",
-    heroImage: "/images/ext-nighty-silk.png",
+    heroImage: "/images/women-nighty-satin.jpg",
     filterKey: "nighties",
   },
   {
@@ -175,36 +175,37 @@ export const COLLECTIONS: CollectionMeta[] = [
     eyebrow: "INTIMATES",
     description:
       "Breathable organic cotton-modal briefs with zero-line edges.",
-    heroImage: "/images/ext-trouser.jpg",
+    heroImage: "/images/women-panties-set.jpg",
     filterKey: "panties",
   },
   {
     slug: "outerwear",
     title: "Outerwear",
-    eyebrow: "TAILORED WOOL",
+    eyebrow: "STRUCTURED LAYERS",
     description:
-      "Virgin wool double-breasted coats and canvas utility jackets.",
-    heroImage: "/images/menu-women-editorial.jpg",
+      "Utility bomber jackets and canvas overshirts.",
+    heroImage: "/images/men-bomber-jacket.jpg",
     filterKey: "outerwear",
   },
 ];
 
 export const MEN_MENU_CATEGORIES = [
   { label: "All Men", href: "/collections/men" },
-  { label: "T-Shirts", href: "/collections/men?category=t-shirts" },
+  { label: "T-Shirts & Oversized", href: "/collections/men?category=t-shirts" },
   { label: "Trousers", href: "/collections/men?category=trousers" },
-  { label: "Jackets", href: "/collections/men?category=jackets" },
+  { label: "Jackets & Bombers", href: "/collections/men?category=jackets" },
   { label: "Hoodies & Sweatshirts", href: "/collections/men?category=hoodies" },
   { label: "Lowers", href: "/collections/men?category=lowers" },
-  { label: "Shirts & Flannel", href: "/collections/men?category=shirts" },
+  { label: "Casual Shirts", href: "/collections/men?category=shirts" },
 ];
 
 export const WOMEN_MENU_CATEGORIES = [
   { label: "All Women", href: "/collections/women" },
+  { label: "Western Dresses & Tops", href: "/collections/women?category=upper-tops" },
   { label: "Crop Tops", href: "/collections/women?category=crop-tops" },
   { label: "Kurti Suits", href: "/collections/women?category=kurti-suits" },
-  { label: "Upper Tops", href: "/collections/women?category=upper-tops" },
-  { label: "T-Shirts & Shirts", href: "/collections/women?category=t-shirts" },
+  { label: "T-Shirts", href: "/collections/women?category=t-shirts" },
+  { label: "Shirts", href: "/collections/women?category=shirts" },
   { label: "Jeans", href: "/collections/women?category=jeans" },
   { label: "Co-ord Sets", href: "/collections/women?category=coord-sets" },
   { label: "Nighties", href: "/collections/women?category=nighties" },
@@ -212,17 +213,17 @@ export const WOMEN_MENU_CATEGORIES = [
 ];
 
 export const MEN_VISUAL_SUBCATEGORIES = [
-  { title: "T-SHIRTS", href: "/collections/men?category=t-shirts", image: "/images/tee-black.jpg" },
+  { title: "OVERSIZED TEES", href: "/collections/men?category=t-shirts", image: "/images/men-oversized-streetwear.jpg" },
   { title: "TROUSERS", href: "/collections/men?category=trousers", image: "/images/ext-mens-trouser.jpg" },
-  { title: "JACKETS", href: "/collections/men?category=jackets", image: "/images/look-men-olive.jpg" },
+  { title: "JACKETS", href: "/collections/men?category=jackets", image: "/images/men-bomber-jacket.jpg" },
   { title: "HOODIES", href: "/collections/men?category=hoodies", image: "/images/hoodie-heather.jpg" },
   { title: "LOWERS", href: "/collections/men?category=lowers", image: "/images/ext-jacket-utility.jpg" },
 ];
 
 export const WOMEN_VISUAL_SUBCATEGORIES = [
-  { title: "KURTI SUITS", href: "/collections/women?category=kurti-suits", image: "/images/ext-kurti.jpg" },
+  { title: "WESTERN DRESSES", href: "/collections/women?category=upper-tops", image: "/images/women-western-dress.jpg" },
   { title: "CO-ORD SETS", href: "/collections/women?category=coord-sets", image: "/images/ext-coord.jpg" },
-  { title: "CROP & UPPER TOPS", href: "/collections/women?category=crop-tops", image: "/images/editorial-knit-crop.jpg" },
-  { title: "JEANS & SHIRTS", href: "/collections/women?category=jeans", image: "/images/ext-jeans-hanger.jpg" },
-  { title: "NIGHTIES & INTIMATES", href: "/collections/women?category=nighties", image: "/images/women-bra-taupe.jpg" },
+  { title: "KURTI SUITS", href: "/collections/women?category=kurti-suits", image: "/images/ext-kurti.jpg" },
+  { title: "SHIRTS & JEANS", href: "/collections/women?category=shirts", image: "/images/women-shirt-sage.jpg" },
+  { title: "NIGHTIES & INTIMATES", href: "/collections/women?category=nighties", image: "/images/women-nighty-satin.jpg" },
 ];

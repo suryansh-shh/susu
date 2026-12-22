@@ -47,7 +47,7 @@ async function CollectionContent({
           alt={collection.title}
           fill
           priority
-          className="object-cover object-[center_24%]"
+          className="object-cover object-[center_14%]"
         />
         <div className="absolute inset-0 bg-black/45" />
         <div className="absolute top-6 left-5 sm:left-8 lg:left-12 z-20">
@@ -66,21 +66,22 @@ async function CollectionContent({
         </div>
       </section>
 
-      {/* Visual Category Quick-Strip for Men & Women (Exact match to video Apparel layout!) */}
+      {/* Visual Category Quick-Strip for Men & Women */}
       {visualStrip && (
-        <section className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 pt-10">
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+        <section className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 pt-8 sm:pt-10">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 sm:gap-4">
             {visualStrip.map((item) => (
               <Link
                 key={item.title}
                 href={item.href}
                 className="group block text-center"
               >
-                <div className="relative aspect-square bg-[#e8e8e6] overflow-hidden">
+                <div className="relative aspect-square bg-[#e8e8e6] rounded-xl overflow-hidden">
                   <Image
                     src={item.image}
                     alt={item.title}
                     fill
+                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
                     className="object-cover object-[center_20%] transition-transform duration-700 group-hover:scale-105"
                   />
                 </div>

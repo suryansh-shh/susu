@@ -7,6 +7,7 @@ import {
   useEffect,
   useMemo,
   useState,
+  useSyncExternalStore,
 } from "react";
 import { formatPrice as formatCurrency } from "@/lib/currency";
 import type { CartState, CurrencyCode, Product } from "@/types/store";
@@ -57,10 +58,30 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [cart, setCart] = useState<CartState>(EMPTY_CART);
   const [cartLoading, setCartLoading] = useState(false);
   const [isCartOpen, setIsCartOpen] = useState(false);
-  const [currency, setCurrencyState] = useState<CurrencyCode>("INR");
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
+
+  const currency = useSyncExternalStore<CurrencyCode>(
+    (onStoreChange) => {
+      if (typeof window === "undefined") return () => {};
+      window.addEventListener("storage", onStoreChange);
+      window.addEventListener("susu-currency-change", onStoreChange);
+      return () => {
+        window.removeEventListener("storage", onStoreChange);
+        window.removeEventListener("susu-currency-change", onStoreChange);
+      };
+    },
+    () => {
+      if (typeof window === "undefined") return "INR";
+      const saved = window.localStorage.getItem("dune_currency");
+      if (saved === "INR" || saved === "USD" || saved === "GBP" || saved === "EUR") {
+        return saved;
+      }
+      return "INR";
+    },
+    () => "INR"
+  );
 
   const notify = useCallback((text: string) => {
     const id = `${Date.now()}-${Math.random()}`;
@@ -70,17 +91,10 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     }, 3000);
   }, []);
 
-  useEffect(() => {
-    const saved = typeof window !== "undefined" ? window.localStorage.getItem("dune_currency") : null;
-    if (saved === "INR" || saved === "USD" || saved === "GBP" || saved === "EUR") {
-      setCurrencyState(saved);
-    }
-  }, []);
-
   const setCurrency = useCallback((code: CurrencyCode) => {
-    setCurrencyState(code);
     if (typeof window !== "undefined") {
       window.localStorage.setItem("dune_currency", code);
+      window.dispatchEvent(new Event("susu-currency-change"));
     }
   }, []);
 
@@ -232,8 +246,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   return (
     <StoreContext.Provider value={value}>
       {children}
-      {/* Subtle toast stack */}
-      <div className="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 pointer-events-none">
+      {/* Subtle toast stack — left-aligned so it never overlaps right-side Bag Drawer */}
+      <div className="fixed bottom-5 left-5 z-[100] flex flex-col gap-2 pointer-events-none">
         {toasts.map((toast) => (
           <div
             key={toast.id}

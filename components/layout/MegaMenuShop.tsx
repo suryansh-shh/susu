@@ -60,11 +60,11 @@ export function MegaMenuShop({ onClose }: MegaMenuShopProps) {
           <Link
             href="/collections/men"
             onClick={onClose}
-            className="group relative aspect-[16/10] overflow-hidden bg-[#e8e8e6] block"
+            className="group relative aspect-[16/10] rounded-xl overflow-hidden bg-[#e8e8e6] block"
           >
             <Image
-              src="/images/menu-men-editorial.jpg"
-              alt="Shop Men — South Asian model in wool overshirt"
+              src="/images/men-oversized-streetwear.jpg"
+              alt="Shop Men — South Asian model in oversized streetwear"
               fill
               className="object-cover object-[center_20%] transition-transform duration-700 group-hover:scale-105"
             />
@@ -85,11 +85,11 @@ export function MegaMenuShop({ onClose }: MegaMenuShopProps) {
           <Link
             href="/collections/women"
             onClick={onClose}
-            className="group relative aspect-[16/10] overflow-hidden bg-[#e8e8e6] block"
+            className="group relative aspect-[16/10] rounded-xl overflow-hidden bg-[#e8e8e6] block"
           >
             <Image
-              src="/images/menu-women-editorial.jpg"
-              alt="Shop Women — South Asian model in camel wool coat"
+              src="/images/women-western-dress.jpg"
+              alt="Shop Women — South Asian model in modern western dress"
               fill
               className="object-cover object-[center_20%] transition-transform duration-700 group-hover:scale-105"
             />

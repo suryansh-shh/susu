@@ -34,13 +34,13 @@ export function ShopTheLook({ products }: ShopTheLookProps) {
           </h2>
 
           <article className="group">
-            <div className="relative aspect-square bg-[#e8e8e6] overflow-hidden">
+            <div className="relative aspect-square bg-[#e8e8e6] rounded-xl overflow-hidden">
               <Link href={`/products/${activeProduct.slug}`} className="block w-full h-full">
                 <Image
                   src={activeProduct.images[0]}
                   alt={activeProduct.name}
                   fill
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  className="object-cover object-[center_18%] transition-transform duration-700 group-hover:scale-105"
                 />
               </Link>
               <button
@@ -88,8 +88,8 @@ export function ShopTheLook({ products }: ShopTheLookProps) {
           </div>
         </div>
 
-        {/* Right: Interactive Editorial Portrait of Brown-Skinned Model with Pulsing Dots */}
-        <div className="lg:col-span-8 relative aspect-[4/4.2] sm:aspect-[16/13] bg-[#e8e8e6] overflow-hidden">
+        {/* Right: Interactive Editorial Portrait with Pulsing Dots */}
+        <div className="lg:col-span-8 relative aspect-[4/4.2] sm:aspect-[16/13] bg-[#e8e8e6] rounded-2xl overflow-hidden">
           <Image
             src="/images/look-men-olive.jpg"
             alt="Shop the look — South Asian man wearing forest olive overshirt jacket over cream turtleneck"

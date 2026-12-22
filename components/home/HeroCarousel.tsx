@@ -19,7 +19,7 @@ export function HeroCarousel() {
   const slide = HERO_SLIDES[active];
 
   return (
-    <section className="relative w-full h-[84vh] min-h-[600px] max-h-[880px] overflow-hidden bg-[#2b2622]">
+    <section className="relative w-full h-[74vh] min-h-[500px] sm:h-[82vh] sm:min-h-[580px] max-h-[880px] overflow-hidden bg-[#2b2622]">
       {HERO_SLIDES.map((item, idx) => (
         <div
           key={item.id}
@@ -38,42 +38,42 @@ export function HeroCarousel() {
           >
             <source src={item.video} type="video/mp4" />
           </video>
-          <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/26 to-black/48" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/52 via-black/26 to-black/50" />
         </div>
       ))}
 
       {/* Centered Editorial Copy with Staggered Entrance Animation */}
       <div
         key={slide.id}
-        className="relative z-20 h-full flex flex-col items-center justify-center text-center text-white px-6 pt-16"
+        className="relative z-20 h-full flex flex-col items-center justify-center text-center text-white px-5 sm:px-8 pt-14 sm:pt-16"
       >
-        <p className="animate-fade-up text-[10.5px] md:text-[11px] uppercase tracking-[0.26em] font-medium opacity-95">
+        <p className="animate-fade-up text-[10px] sm:text-[11px] uppercase tracking-[0.26em] font-medium opacity-95">
           {slide.eyebrow}
         </p>
 
         <h1
-          className="animate-fade-up font-display text-[52px] sm:text-[68px] md:text-[86px] leading-[0.95] tracking-[0.02em] uppercase mt-2.5 drop-shadow-[0_2px_20px_rgba(0,0,0,0.32)]"
+          className="animate-fade-up font-display text-[42px] sm:text-[66px] md:text-[86px] leading-[0.95] tracking-[0.02em] uppercase mt-2.5 drop-shadow-[0_2px_20px_rgba(0,0,0,0.32)]"
           style={{ animationDelay: "90ms" }}
         >
           {slide.title}
         </h1>
 
         <p
-          className="animate-fade-up text-[14px] md:text-[15.5px] font-normal tracking-[0.02em] mt-3.5 max-w-md opacity-95"
+          className="animate-fade-up text-[13px] sm:text-[15px] font-normal tracking-[0.02em] mt-3 sm:mt-3.5 max-w-xs sm:max-w-md opacity-95"
           style={{ animationDelay: "180ms" }}
         >
           {slide.subtitle}
         </p>
 
         <div
-          className="animate-fade-up mt-7 flex flex-wrap items-center justify-center gap-3.5"
+          className="animate-fade-up mt-6 sm:mt-7 flex flex-wrap items-center justify-center gap-3"
           style={{ animationDelay: "260ms" }}
         >
           <PillLink
             href={slide.primaryCta.href}
             variant="dark"
             size="md"
-            className="bg-[#363c3f]/95 hover:bg-[#1e2122] border-transparent px-7"
+            className="bg-[#363c3f]/95 hover:bg-[#1e2122] border-transparent px-6 sm:px-7 min-h-[44px]"
           >
             {slide.primaryCta.label}
           </PillLink>
@@ -83,7 +83,7 @@ export function HeroCarousel() {
               href={slide.secondaryCta.href}
               variant="dark"
               size="md"
-              className="bg-[#363c3f]/90 hover:bg-[#1e2122] border-transparent px-7"
+              className="bg-[#363c3f]/90 hover:bg-[#1e2122] border-transparent px-6 sm:px-7 min-h-[44px]"
             >
               {slide.secondaryCta.label}
             </PillLink>
@@ -110,7 +110,7 @@ export function HeroCarousel() {
       </button>
 
       {/* Bottom Dots */}
-      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2.5">
+      <div className="absolute bottom-5 sm:bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2.5">
         {HERO_SLIDES.map((s, idx) => (
           <button
             key={s.id}

@@ -23,50 +23,51 @@ export function ProductCard({ product, showSwatches = true }: ProductCardProps) 
 
   return (
     <article
-      className="group flex flex-col"
+      className="group flex flex-col min-w-0"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
-      {/* Studio Image Tile (Exact match to frames 07, 10, 23, 27!) */}
-      <div className="relative aspect-square bg-[#e8e8e6] overflow-hidden">
+      {/* Rounded Studio Image Tile */}
+      <div className="relative aspect-[4/4.4] sm:aspect-square bg-[#e8e8e6] rounded-xl overflow-hidden shadow-[0_2px_12px_rgba(0,0,0,0.03)]">
         <Link href={`/products/${product.slug}`} className="block w-full h-full">
           <Image
             src={displayImage}
             alt={product.name}
             fill
-            className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+            className="object-cover object-[center_18%] transition-transform duration-700 ease-out group-hover:scale-[1.04]"
           />
         </Link>
 
-        {/* Bottom Dark "Quick view" Bar on Hover */}
+        {/* Bottom Dark "Quick view" Bar — Always accessible on mobile tap, hover-reveal on desktop */}
         <button
           type="button"
           onClick={() => openQuickView(product)}
-          className="w-full absolute bottom-0 left-0 right-0 bg-[#363c3f]/95 hover:bg-[#222628] text-white text-[11px] tracking-[0.08em] py-2.5 text-center transition-all duration-200 translate-y-full opacity-0 group-hover:translate-y-0 group-hover:opacity-100 cursor-pointer"
+          className="w-full absolute bottom-0 left-0 right-0 bg-[#363c3f]/92 hover:bg-[#222628] text-white text-[10.5px] sm:text-[11px] tracking-[0.1em] uppercase py-2.5 sm:py-2.5 text-center transition-all duration-200 opacity-95 sm:translate-y-full sm:opacity-0 sm:group-hover:translate-y-0 sm:group-hover:opacity-100 cursor-pointer"
         >
           Quick view
         </button>
       </div>
 
-      {/* Centered Product Info (Exact DUNE typography hierarchy!) */}
-      <div className="pt-3.5 text-center space-y-1">
+      {/* Centered Product Info */}
+      <div className="pt-3 sm:pt-3.5 text-center space-y-1 px-1">
         <Link
           href={`/products/${product.slug}`}
-          className="text-[12.5px] text-[#333738] hover:text-[#8b6d55] transition-colors block leading-snug"
+          className="text-[12px] sm:text-[12.5px] text-[#333738] hover:text-[#8b6d55] transition-colors block leading-snug line-clamp-2"
         >
           {product.name}
         </Link>
 
-        <p className="text-[10px] uppercase tracking-[0.18em] text-[#908c85]">
+        <p className="text-[9.5px] sm:text-[10px] uppercase tracking-[0.16em] text-[#908c85]">
           {product.vendor}
         </p>
 
-        <p className="text-[12px] text-[#333738] pt-0.5">
+        <p className="text-[12px] text-[#333738] font-medium pt-0.5">
           {formatPrice(product.priceInr)}
         </p>
 
         {showSwatches && product.colorSwatches && product.colorSwatches.length > 1 && (
-          <div className="flex items-center justify-center gap-2 pt-2">
+          <div className="flex items-center justify-center gap-2 pt-1.5">
             {product.colorSwatches.map((swatch) => {
               const selected = (activeSwatch ?? product.images[0]) === swatch.image;
               return (

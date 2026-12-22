@@ -31,10 +31,10 @@ export function getCollectionBySlug(slug: string): CollectionMeta | undefined {
 
 export function getNewArrivalsHighlight(): Product[] {
   const slugs = [
-    "chikankari-kurti-suit-mint-ivory",
-    "field-chore-jacket-forest-olive",
+    "oversized-boxy-streetwear-tee-stone",
+    "terracotta-drape-midi-dress",
+    "utility-bomber-jacket-olive-charcoal",
     "sunlit-fleece-coord-set-marigold",
-    "tailored-indigo-trousers",
   ];
   return slugs
     .map((s) => PRODUCTS.find((p) => p.slug === s))

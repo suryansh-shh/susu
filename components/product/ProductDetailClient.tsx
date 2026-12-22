@@ -79,7 +79,7 @@ export function ProductDetailClient({ product, related }: ProductDetailClientPro
                   type="button"
                   onClick={() => setSelectedImage(i)}
                   className={cn(
-                    "relative w-20 h-20 bg-[#e8e8e6] overflow-hidden border cursor-pointer",
+                    "relative w-20 h-20 bg-[#e8e8e6] rounded-lg overflow-hidden border cursor-pointer",
                     selectedImage === i ? "border-[#333738]" : "border-transparent"
                   )}
                 >
@@ -94,7 +94,7 @@ export function ProductDetailClient({ product, related }: ProductDetailClientPro
             </div>
           )}
 
-          <div className="relative flex-1 aspect-square bg-[#e8e8e6] overflow-hidden">
+          <div className="relative flex-1 aspect-square bg-[#e8e8e6] rounded-2xl overflow-hidden">
             <Image
               src={product.images[selectedImage] ?? product.images[0]}
               alt={product.name}

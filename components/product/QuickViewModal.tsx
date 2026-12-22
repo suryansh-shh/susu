@@ -27,20 +27,25 @@ export function QuickViewModal() {
   } = useStore();
 
   const [selectedImage, setSelectedImage] = useState(0);
-  const [selectedSize, setSelectedSize] = useState("");
-  const [selectedColor, setSelectedColor] = useState("");
+  const [selectedSize, setSelectedSize] = useState(product?.sizes[0] ?? "ONE SIZE");
+  const [selectedColor, setSelectedColor] = useState(
+    product?.colorSwatches?.[0]?.name ?? "Default"
+  );
   const [shippingOpen, setShippingOpen] = useState(false);
   const [questionOpen, setQuestionOpen] = useState(false);
   const [sizeChartOpen, setSizeChartOpen] = useState(false);
+  const [prevProductId, setPrevProductId] = useState<string | null>(product?.id ?? null);
 
-  useEffect(() => {
-    if (!product) return;
-    setSelectedImage(0);
-    setSelectedSize(product.sizes[0] ?? "ONE SIZE");
-    setSelectedColor(product.colorSwatches?.[0]?.name ?? "Default");
-    setShippingOpen(false);
-    setQuestionOpen(false);
-  }, [product]);
+  if ((product?.id ?? null) !== prevProductId) {
+    setPrevProductId(product?.id ?? null);
+    if (product) {
+      setSelectedImage(0);
+      setSelectedSize(product.sizes[0] ?? "ONE SIZE");
+      setSelectedColor(product.colorSwatches?.[0]?.name ?? "Default");
+      setShippingOpen(false);
+      setQuestionOpen(false);
+    }
+  }
 
   useEffect(() => {
     if (!product) return;
@@ -93,8 +98,8 @@ export function QuickViewModal() {
           onClick={closeQuickView}
         />
 
-        {/* Exact replica of Quick View Modal from video frames 28–29 */}
-        <div className="relative bg-white w-full max-w-[1040px] max-h-[90vh] overflow-y-auto shadow-2xl animate-modal-in">
+        {/* Exact replica of Quick View Modal */}
+        <div className="relative bg-white w-full max-w-[1040px] max-h-[90vh] overflow-y-auto rounded-2xl shadow-2xl animate-modal-in">
           <button
             type="button"
             onClick={closeQuickView}
@@ -115,7 +120,7 @@ export function QuickViewModal() {
                       type="button"
                       onClick={() => setSelectedImage(idx)}
                       className={cn(
-                        "relative w-16 h-16 bg-[#e8e8e6] overflow-hidden border transition-colors cursor-pointer",
+                        "relative w-16 h-16 bg-[#e8e8e6] rounded-lg overflow-hidden border transition-colors cursor-pointer",
                         selectedImage === idx
                           ? "border-[#333738]"
                           : "border-transparent hover:border-[#c9c4bc]"
@@ -132,7 +137,7 @@ export function QuickViewModal() {
                 </div>
               )}
 
-              <div className="relative flex-1 aspect-square bg-[#e8e8e6] overflow-hidden">
+              <div className="relative flex-1 aspect-square bg-[#e8e8e6] rounded-xl overflow-hidden">
                 <Image
                   src={activeImage}
                   alt={product.name}

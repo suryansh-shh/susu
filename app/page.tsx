@@ -23,8 +23,8 @@ export default function HomePage() {
   const womensProducts = queryProducts({ collection: "women" });
   const newArrivals = queryProducts({ collection: "new-arrivals" });
   const bestSellerApparel = queryProducts({ collection: "best-sellers" });
-  const amberSpotlight =
-    allProducts.find((p) => p.slug === "meets-comfort-ribbed-turtleneck-amber") ??
+  const spotlightDress =
+    allProducts.find((p) => p.slug === "terracotta-drape-midi-dress") ??
     allProducts[0];
   const navySpotlight =
     allProducts.find((p) => p.slug === "camping-hoodie-cross-stitch-quilt-navy") ??
@@ -45,15 +45,15 @@ export default function HomePage() {
       <ProductGridSection
         eyebrow="Just Landed"
         title="New Arrivals"
-        subtitle="Seasonal releases across handcrafted kurti suits, tailored outerwear, and organic cotton staples."
-        bannerImage="/images/hero-amber-knit.jpg"
-        bannerPosition="center 26%"
+        subtitle="Seasonal drops across oversized streetwear, casual shirts, western silhouettes, and everyday essentials."
+        bannerImage="/images/women-western-dress.jpg"
+        bannerPosition="center 20%"
         products={newArrivals}
         showSwatches={true}
       />
 
-      {/* 4. Full-bleed Knitwear Editorial Banner */}
-      <FullBleedEditorial spotlightProduct={amberSpotlight} />
+      {/* 4. Full-bleed Streetwear Editorial Banner */}
+      <FullBleedEditorial spotlightProduct={spotlightDress} />
 
       {/* 5. 2-Column Split Grid: Kurti Suits & Premium Flannel */}
       <SplitBannerGridOne />

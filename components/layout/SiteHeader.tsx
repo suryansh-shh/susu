@@ -28,7 +28,15 @@ export function SiteHeader() {
   const [shopOpen, setShopOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [currencyOpen, setCurrencyOpen] = useState(false);
+  const [prevPath, setPrevPath] = useState(pathname);
   const hoverTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  if (prevPath !== pathname) {
+    setPrevPath(pathname);
+    setShopOpen(false);
+    setMobileOpen(false);
+    setCurrencyOpen(false);
+  }
 
   const openShopWithIntent = () => {
     if (hoverTimerRef.current) clearTimeout(hoverTimerRef.current);
@@ -51,13 +59,6 @@ export function SiteHeader() {
       cancelShopIntent();
     };
   }, []);
-
-  useEffect(() => {
-    cancelShopIntent();
-    setShopOpen(false);
-    setMobileOpen(false);
-    setCurrencyOpen(false);
-  }, [pathname]);
 
   // Keep navbar transparent over hero on cursor touch/hover; only turn solid on scroll, open mega-menu, or mobile menu
   const solid = !isHome || scrolled || shopOpen || mobileOpen;
@@ -143,14 +144,14 @@ export function SiteHeader() {
       </div>
 
       {/* Main Nav Row — Logo + ONLY 3 nav links (Shop, New Arrivals, Best Sellers) + Icons */}
-      <div className="max-w-[1440px] mx-auto px-5 lg:px-10 h-16 flex items-center justify-between gap-6">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 h-16 flex items-center justify-between gap-4">
         {/* Left: Mobile Menu Trigger + Brand Wordmark */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
           <button
             type="button"
             aria-label="Toggle menu"
             onClick={() => setMobileOpen((o) => !o)}
-            className="lg:hidden p-1.5 cursor-pointer"
+            className="lg:hidden min-h-[44px] min-w-[44px] -ml-2 flex items-center justify-center cursor-pointer"
           >
             {mobileOpen ? (
               <X className="w-5 h-5 stroke-[1.5]" />
@@ -240,11 +241,11 @@ export function SiteHeader() {
         </nav>
 
         {/* Right: Account, Search, Bag */}
-        <div className="flex items-center gap-4 md:gap-5">
+        <div className="flex items-center gap-1 sm:gap-3 md:gap-4">
           <Link
             href="/account"
             aria-label="Account"
-            className="p-1 hover:opacity-70 transition-opacity"
+            className="min-h-[44px] min-w-[38px] flex items-center justify-center hover:opacity-70 transition-opacity"
           >
             <User className="w-[18px] h-[18px] stroke-[1.4]" />
           </Link>
@@ -253,7 +254,7 @@ export function SiteHeader() {
             type="button"
             aria-label="Search catalog"
             onClick={openSearch}
-            className="p-1 hover:opacity-70 transition-opacity cursor-pointer"
+            className="min-h-[44px] min-w-[38px] flex items-center justify-center hover:opacity-70 transition-opacity cursor-pointer"
           >
             <Search className="w-[18px] h-[18px] stroke-[1.4]" />
           </button>
@@ -262,7 +263,7 @@ export function SiteHeader() {
             type="button"
             aria-label="Open shopping bag"
             onClick={openCart}
-            className="relative p-1 hover:opacity-70 transition-opacity cursor-pointer"
+            className="relative min-h-[44px] min-w-[38px] flex items-center justify-center hover:opacity-70 transition-opacity cursor-pointer"
           >
             <ShoppingBag className="w-[18px] h-[18px] stroke-[1.4]" />
             {cart.itemCount > 0 && (
@@ -286,7 +287,7 @@ export function SiteHeader() {
 
       {/* Mobile Drawer Navigation */}
       {mobileOpen && (
-        <div className="lg:hidden bg-white text-[#333738] border-t border-[#e4e2dd] px-6 py-6 max-h-[82vh] overflow-y-auto">
+        <div className="lg:hidden bg-white text-[#333738] border-t border-[#e4e2dd] px-6 py-6 min-h-[calc(100dvh-6rem)] max-h-[calc(100dvh-6rem)] overflow-y-auto">
           <div className="space-y-6">
             <div>
               <p className="text-[10px] uppercase tracking-[0.2em] text-[#908c85] mb-3 font-medium">

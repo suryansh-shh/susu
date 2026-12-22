@@ -3,32 +3,32 @@ import type { HeroSlide, LookbookHotspot } from "@/types/store";
 export const ANNOUNCEMENTS = [
   "HASSLE-FREE RETURNS · 30-day postage paid returns",
   "COMPLIMENTARY EXPRESS SHIPPING · On all orders over Rs. 10,000",
-  "SEASON 2026 CAPSULE · Crafted for Men & Women in natural fibres",
+  "SEASON 2026 CAPSULE · Modern streetwear & everyday essentials",
 ];
 
 export const HERO_SLIDES: HeroSlide[] = [
   {
     id: "slide-cozy",
     eyebrow: "SEASON 2026",
-    title: "COZY UP IN STYLE",
-    subtitle: "Discover our latest collection of elevated Men's & Women's wear",
+    title: "EFFORTLESS STYLE",
+    subtitle: "Elevated streetwear, oversized tees, and modern everyday essentials",
     video: "/videos/hero.mp4",
     primaryCta: { label: "SHOP WOMEN", href: "/collections/women" },
     secondaryCta: { label: "SHOP MEN", href: "/collections/men" },
   },
   {
     id: "slide-comfort",
-    eyebrow: "WHERE QUALITY",
-    title: "MEETS COMFORT",
-    subtitle: "Kurti suits, co-ord sets, upper tops & luxury natural fabrics",
+    eyebrow: "NEW EDIT",
+    title: "MODERN WESTERN",
+    subtitle: "Draped dresses, linen shirts, co-ord sets & breathable essentials",
     video: "/videos/hero-2.mp4",
     primaryCta: { label: "EXPLORE WOMEN", href: "/collections/women" },
   },
   {
     id: "slide-men",
-    eyebrow: "AUTUMN / WINTER",
+    eyebrow: "STREETWEAR & CASUAL",
     title: "TIMELESS FORM",
-    subtitle: "Tailored trousers, structured jackets, hoodies & lowers",
+    subtitle: "Oversized fits, utility bombers, tailored trousers & hoodies",
     video: "/videos/hero-3.mp4",
     primaryCta: { label: "EXPLORE MEN", href: "/collections/men" },
     secondaryCta: { label: "VIEW ALL", href: "/collections/all" },
@@ -37,22 +37,22 @@ export const HERO_SLIDES: HeroSlide[] = [
 
 export const CATEGORY_CARDS = [
   {
-    title: "T-SHIRTS",
+    title: "OVERSIZED TEES",
     href: "/collections/t-shirts",
-    image: "/images/tee-slate.jpg",
-    alt: "Studio flat-lay slate grey heavyweight pocket t-shirt",
+    image: "/images/men-oversized-streetwear.jpg",
+    alt: "South Asian male model wearing oversized stone beige streetwear tee",
   },
   {
-    title: "JACKETS",
+    title: "UTILITY JACKETS",
     href: "/collections/jackets",
-    image: "/images/look-men-olive.jpg",
-    alt: "Forest olive canvas chore jacket with suede collar worn by brown-skinned model",
+    image: "/images/men-bomber-jacket.jpg",
+    alt: "Studio flat-lay olive charcoal utility bomber jacket",
   },
   {
-    title: "HOODIES",
-    href: "/collections/hoodies",
-    image: "/images/hoodie-heather.jpg",
-    alt: "Studio flat-lay heather grey quilted pullover hoodie",
+    title: "WESTERN & SHIRTS",
+    href: "/collections/shirts",
+    image: "/images/women-shirt-sage.jpg",
+    alt: "Studio flat-lay sage green relaxed linen button-down shirt",
   },
 ];
 
@@ -74,10 +74,10 @@ export const SHOP_THE_LOOK_HOTSPOTS: LookbookHotspot[] = [
   },
   {
     id: "hs-tee",
-    productSlug: "heritage-pocket-tee-black",
+    productSlug: "oversized-boxy-streetwear-tee-stone",
     x: 78,
     y: 66,
-    label: "Bear Pocket Tee",
+    label: "Oversized Street Tee",
   },
   {
     id: "hs-trouser",
@@ -91,24 +91,24 @@ export const SHOP_THE_LOOK_HOTSPOTS: LookbookHotspot[] = [
 export const LOOKBOOK_MOSAIC = [
   {
     id: "mosaic-1",
-    image: "/images/menu-men-editorial.jpg",
-    alt: "South Asian man wearing espresso wool jacket",
+    image: "/images/men-oversized-streetwear.jpg",
+    alt: "South Asian man wearing oversized stone beige streetwear t-shirt",
     href: "/collections/men",
-    label: "Men's Jackets",
+    label: "Men's Streetwear",
   },
   {
     id: "mosaic-2",
+    image: "/images/women-western-dress.jpg",
+    alt: "South Asian woman wearing terracotta draped midi western dress",
+    href: "/collections/women?category=upper-tops",
+    label: "Western Wear",
+  },
+  {
+    id: "mosaic-3",
     image: "/images/ext-kurti.jpg",
     alt: "South Asian woman wearing mint ivory chikankari kurti suit",
     href: "/collections/women?category=kurti-suits",
     label: "Kurti Suits",
-  },
-  {
-    id: "mosaic-3",
-    image: "/images/flannel-crimson.jpg",
-    alt: "Folded crimson and cream brushed flannel shirt",
-    href: "/collections/flannel",
-    label: "Wildwood Flannel",
   },
   {
     id: "mosaic-4",
@@ -119,17 +119,17 @@ export const LOOKBOOK_MOSAIC = [
   },
   {
     id: "mosaic-5",
-    image: "/images/hero-amber-knit.jpg",
-    alt: "South Asian woman wearing amber ribbed turtleneck upper top",
-    href: "/collections/women?category=upper-tops",
-    label: "Upper Tops",
+    image: "/images/men-bomber-jacket.jpg",
+    alt: "Olive charcoal utility bomber jacket flat-lay",
+    href: "/collections/jackets",
+    label: "Utility Bombers",
   },
   {
     id: "mosaic-6",
-    image: "/images/menu-women-editorial.jpg",
-    alt: "South Asian woman wearing tailored camel wool coat",
-    href: "/collections/women?category=outerwear",
-    label: "Tailored Outerwear",
+    image: "/images/women-shirt-sage.jpg",
+    alt: "Sage green linen button-down shirt flat-lay",
+    href: "/collections/shirts",
+    label: "Linen Shirts",
   },
 ];
 
@@ -139,7 +139,7 @@ export const STORES = [
     address: "42 Rope Walk Lane, Kala Ghoda, Fort, Mumbai 400001",
     hours: "Mon – Sun · 11:00 AM – 8:30 PM",
     phone: "+91 22 4012 8890",
-    note: "Flagship gallery featuring bespoke alterations, knitwear care bar, and archival releases.",
+    note: "Flagship gallery featuring bespoke alterations, fabric care bar, and archival releases.",
   },
   {
     city: "New Delhi — Mehrauli",

@@ -23,50 +23,48 @@ export function MenWomenShowcase({
   const visibleWomen = showAllWomen ? womensProducts : womensProducts.slice(0, 4);
 
   return (
-    <div className="space-y-16 md:space-y-20 py-10 md:py-14">
-      {/* =====================================================
-          DEPARTMENT 01 — MEN'S WEAR (Mini-Hero + Product Grid)
-         ===================================================== */}
+    <div className="space-y-12 sm:space-y-16 md:space-y-20 py-8 sm:py-12 md:py-14">
+      {/* DEPARTMENT 01 — MEN'S WEAR */}
       <Reveal>
         <section>
-          {/* Mini Hero Banner */}
-          <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
-            <div className="relative h-[260px] sm:h-[320px] md:h-[360px] overflow-hidden bg-[#2b2622]">
+          <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
+            <div className="relative h-[220px] sm:h-[300px] md:h-[340px] rounded-2xl overflow-hidden bg-[#2b2622]">
               <Image
-                src="/images/menu-men-editorial.jpg"
-                alt="Men's Wear — South Asian model in espresso wool jacket"
+                src="/images/men-oversized-streetwear.jpg"
+                alt="Men's Wear — South Asian model in oversized streetwear tee"
                 fill
-                className="object-cover object-[center_22%]"
+                sizes="(max-width: 768px) 100vw, 1440px"
+                className="object-cover object-[center_20%]"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/72 via-black/38 to-black/25" />
-              <div className="relative z-10 h-full flex flex-col items-center justify-center text-center text-white px-6">
+              <div className="absolute inset-0 bg-gradient-to-t from-black/72 via-black/38 to-black/22" />
+              <div className="relative z-10 h-full flex flex-col items-center justify-center text-center text-white px-5">
                 <p className="text-[10px] sm:text-[10.5px] uppercase tracking-[0.26em] opacity-90">
                   Department 01
                 </p>
                 <h2 className="font-display text-4xl sm:text-5xl md:text-6xl uppercase tracking-[0.03em] mt-1.5">
                   Men&rsquo;s Wear
                 </h2>
-                <p className="text-[12.5px] sm:text-[13.5px] max-w-md mt-2.5 opacity-90">
-                  Tailored trousers, structured jackets, heavyweight hoodies &amp; everyday lowers.
+                <p className="text-[12px] sm:text-[13.5px] max-w-md mt-2 opacity-90">
+                  Oversized streetwear tees, casual shirts, utility bombers, tailored trousers &amp; hoodies.
                 </p>
               </div>
             </div>
           </div>
 
-          {/* Listed Men's Wear Products */}
-          <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 pt-9 md:pt-11">
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 md:gap-7">
+          <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 pt-7 sm:pt-9 md:pt-11">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5 md:gap-7">
               {visibleMen.map((product) => (
                 <ProductCard key={product.id} product={product} showSwatches={true} />
               ))}
             </div>
 
             {mensProducts.length > 4 && (
-              <div className="mt-10 flex justify-center">
+              <div className="mt-8 sm:mt-10 flex justify-center">
                 <PillButton
                   type="button"
                   variant="dark"
                   size="md"
+                  className="min-h-[44px]"
                   onClick={() => setShowAllMen((prev) => !prev)}
                 >
                   {showAllMen ? "Show Less" : "Show More"}
@@ -77,49 +75,47 @@ export function MenWomenShowcase({
         </section>
       </Reveal>
 
-      {/* =====================================================
-          DEPARTMENT 02 — WOMEN'S WEAR (Mini-Hero + Product Grid)
-         ===================================================== */}
+      {/* DEPARTMENT 02 — WOMEN'S WEAR */}
       <Reveal delayMs={60}>
         <section>
-          {/* Mini Hero Banner */}
-          <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
-            <div className="relative h-[260px] sm:h-[320px] md:h-[360px] overflow-hidden bg-[#2b2622]">
+          <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
+            <div className="relative h-[220px] sm:h-[300px] md:h-[340px] rounded-2xl overflow-hidden bg-[#2b2622]">
               <Image
-                src="/images/menu-women-editorial.jpg"
-                alt="Women's Wear — South Asian model in tailored camel wool coat"
+                src="/images/women-western-dress.jpg"
+                alt="Women's Wear — South Asian model in modern terracotta midi dress"
                 fill
-                className="object-cover object-[center_22%]"
+                sizes="(max-width: 768px) 100vw, 1440px"
+                className="object-cover object-[center_20%]"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/72 via-black/38 to-black/25" />
-              <div className="relative z-10 h-full flex flex-col items-center justify-center text-center text-white px-6">
+              <div className="absolute inset-0 bg-gradient-to-t from-black/72 via-black/38 to-black/22" />
+              <div className="relative z-10 h-full flex flex-col items-center justify-center text-center text-white px-5">
                 <p className="text-[10px] sm:text-[10.5px] uppercase tracking-[0.26em] opacity-90">
                   Department 02
                 </p>
                 <h2 className="font-display text-4xl sm:text-5xl md:text-6xl uppercase tracking-[0.03em] mt-1.5">
                   Women&rsquo;s Wear
                 </h2>
-                <p className="text-[12.5px] sm:text-[13.5px] max-w-lg mt-2.5 opacity-90">
-                  Kurti suits, co-ord sets, crop &amp; upper tops, selvedge jeans, silk nighties &amp; intimates.
+                <p className="text-[12px] sm:text-[13.5px] max-w-lg mt-2 opacity-90">
+                  Modern western wear, linen shirts, crop tops, kurti suits, co-ord sets, jeans &amp; intimates.
                 </p>
               </div>
             </div>
           </div>
 
-          {/* Listed Women's Wear Products */}
-          <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 pt-9 md:pt-11">
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 md:gap-7">
+          <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 pt-7 sm:pt-9 md:pt-11">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5 md:gap-7">
               {visibleWomen.map((product) => (
                 <ProductCard key={product.id} product={product} showSwatches={true} />
               ))}
             </div>
 
             {womensProducts.length > 4 && (
-              <div className="mt-10 flex justify-center">
+              <div className="mt-8 sm:mt-10 flex justify-center">
                 <PillButton
                   type="button"
                   variant="dark"
                   size="md"
+                  className="min-h-[44px]"
                   onClick={() => setShowAllWomen((prev) => !prev)}
                 >
                   {showAllWomen ? "Show Less" : "Show More"}
